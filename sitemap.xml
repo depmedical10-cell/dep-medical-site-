@@ -3,7 +3,7 @@
 
   <url>
     <loc>https://depmedical.net/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-07</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -40,5 +40,29 @@
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://depmedical.net/asistent-medical-la-domiciliu.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://depmedical.net/ingrijiri-dupa-externare.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://depmedical.net/blog.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://depmedical.net/blog-pregatire-perfuzie.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://depmedical.net/blog-ingrijire-dupa-spitalizare.html</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+  <url>
+    <loc>https://depmedical.net/blog-recoltare-sange-acasa.html</loc>
+    <lastmod>2026-12-07</lastmod>
   </url>
 </urlset>
