@@ -486,6 +486,17 @@
   </style>
 
   <script defer src="/analytics-consent.js"></script>
+<style id="dep-mobile-contact-style">
+.dep-mobile-contact{display:none}
+@media(max-width:850px){
+body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+.wa{display:none!important}
+.dep-mobile-contact{position:fixed;bottom:0;left:0;right:0;z-index:1100;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;box-shadow:0 -3px 16px #0002}
+.dep-mobile-contact a{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:10px;font-size:16px;font-weight:700;color:#fff;text-decoration:none;background:#075c78}
+.dep-mobile-contact a:last-child{background:#167747}
+.dep-mobile-contact a:focus-visible{outline:3px solid #e6a700;outline-offset:2px}
+}
+</style>
 </head>
 
 
@@ -1091,6 +1102,7 @@
 </a>
 
 
+<aside class="dep-mobile-contact" aria-label="Contact rapid DEP Medical"><a href="tel:+40761802133">☎ Sună acum</a><a href="https://wa.me/40761802133" target="_blank" rel="noopener noreferrer">WhatsApp</a></aside>
 </body>
 
 </html>
