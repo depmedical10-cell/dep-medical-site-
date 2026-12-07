@@ -2107,9 +2107,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </h2>
 
     <p>
-      Completează formularul
-      și trimite solicitarea
-      direct pe WhatsApp.
+      Completează datele de contact, deschide WhatsApp și apasă Trimite. Programarea se confirmă ulterior, în funcție de disponibilitate.
     </p>
 
   </div>
@@ -2122,44 +2120,40 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 
 
     <input
-      id="nume"
+      id="nume" autocomplete="name" aria-label="Nume complet"
       placeholder="Nume complet"
       required
     >
 
 
     <input
-      id="telefon"
+      id="telefon" type="tel" autocomplete="tel" aria-label="Număr de telefon"
       placeholder="Număr de telefon"
       required
     >
 
 
     <input
-      id="localitate"
-      placeholder="Localitate"
+      id="localitate" autocomplete="address-level2" aria-label="Localitate sau sector"
+      placeholder="Localitate sau sector"
       required
     >
 
 
-    <input
-      id="emailEvaluare"
-      type="email"
-      placeholder="Email"
-    >
+    
 
 
     <textarea
       id="mesaj"
-      placeholder="Spune-ne cu ce te putem ajuta"
+      aria-label="Interval preferat sau mesaj opțional" placeholder="Interval preferat sau mesaj (opțional)"
     ></textarea>
 
 
     <button type="submit">
-      Trimite solicitarea pe WhatsApp
+      Deschide WhatsApp pentru programare
     </button>
 
-  </form>
+  <p style="font-size:0.9rem">Nu introduce diagnostice, CNP sau documente medicale. Preferi telefonul? <a href="tel:+40761802133" style="color:inherit;text-decoration:underline">0761 802 133</a>.</p></form>
 
 </section>
 
@@ -2191,28 +2185,28 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 
 
     <input
-      id="oNume"
+      id="oNume" autocomplete="name" aria-label="Nume complet"
       placeholder="Nume complet"
       required
     >
 
 
     <input
-      id="oTelefon"
+      id="oTelefon" type="tel" autocomplete="tel" aria-label="Număr de telefon"
       placeholder="Număr de telefon"
       required
     >
 
 
     <input
-      id="oLocalitate"
+      id="oLocalitate" autocomplete="address-level2" aria-label="Localitate sau sector"
       placeholder="Localitate"
       required
     >
 
 
     <select
-      id="oVizite"
+      id="oVizite" aria-label="Număr estimat de vizite"
       required
     >
 
@@ -2248,17 +2242,15 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 
 
     <textarea
-      id="oNevoi"
-      placeholder="Descrieți nevoile beneficiarului..."
-      required
+      id="oNevoi" aria-label="Mesaj opțional" placeholder="Preferințe de program sau mesaj (opțional)"
     ></textarea>
 
 
     <button type="submit">
-      Solicită oferta personalizată
+      Deschide WhatsApp pentru ofertă
     </button>
 
-  </form>
+  <p style="font-size:0.9rem">Apasă Trimite în WhatsApp pentru a transmite solicitarea. Nu include diagnostice sau documente medicale. Oferta se confirmă ulterior.</p></form>
 
 </section>
 
@@ -2738,10 +2730,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           ).value;
 
 
-        const email =
-          document.getElementById(
-            "emailEvaluare"
-          ).value;
+        
 
 
         const mesaj =
@@ -2761,9 +2750,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           "Localitate: " +
           localitate +
           "\n" +
-          "Email: " +
-          (email || "-") +
-          "\n" +
+          
           "Mesaj: " +
           (mesaj || "-");
 
@@ -2836,7 +2823,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
           "Vizite estimate: " +
           vizite +
           "\n\n" +
-          "Nevoile beneficiarului:\n" +
+          "Mesaj opțional:\n" +
           nevoi;
 
 
