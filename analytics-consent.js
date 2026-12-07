@@ -37,6 +37,23 @@
     gtag('event','page_view',{page_location:safe.page_location,page_title:safe.page_title,page_referrer:''});
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + id; if(!adsLoaded)document.head.appendChild(s);
   }
+  // Generic contact intent only; never read form values or send link URLs.
+  function contactEvent(name) {
+    if (!loaded || read() !== 'yes' || typeof window.gtag !== 'function') return;
+    window.gtag('event', name, {send_to:id,page_location:'https://depmedical.net/',page_title:'DEP Medical',page_referrer:''});
+  }
+  document.addEventListener('click', function(e) {
+    const a=e.target.closest?.('a[href]');
+    if(a) {
+      const href=a.getAttribute('href') || '';
+      if(href.startsWith('tel:')) contactEvent('phone_click');
+      else if(/^https:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) contactEvent('whatsapp_click');
+    } else if(e.target.closest?.('button.request')) contactEvent('whatsapp_click');
+  },true);
+  document.addEventListener('submit',function(e){
+    if(e.target.id==='formular') contactEvent('booking_start');
+    else if(e.target.id==='ofertaForm') contactEvent('offer_start');
+  },true);
   function init() {
     const panel = document.createElement('section');
     panel.setAttribute('aria-label','Preferințe cookie');
