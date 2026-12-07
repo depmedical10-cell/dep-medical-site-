@@ -751,6 +751,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media(max-width:850px){#mainNav{align-items:stretch;max-height:calc(100dvh - 170px);overflow-y:auto}#mainNav .dep-nav-links{position:static;box-shadow:none;padding:4px 0 4px 12px;min-width:0}#mainNav summary{padding:10px 0}}
 </style>
 <style id="dep-hero-info-style">.dep-hero-info{margin:16px 0;padding:12px 16px;border:1px solid currentColor;border-radius:12px}.dep-hero-info p{margin:4px 0;font-size:1rem;line-height:1.5}</style>
+<style id="dep-service-grid-style">.dep-service-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.dep-service-card{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.dep-service-card h3 a{color:inherit;text-decoration:none}.dep-service-card .dep-service-price{font-size:1.15rem;font-weight:700;color:#075c78;margin:0}.dep-service-card .dep-service-link{margin-top:auto;padding-top:8px;color:#075c78;font-weight:700;text-decoration:underline}@media(max-width:850px){.dep-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.dep-service-grid{grid-template-columns:1fr}}</style>
 </head>
 
 <body>
@@ -891,135 +892,12 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 </div>
 
 
-<section id="servicii">
-
-  <div class="title">
-
-    <h2>
-      Serviciile noastre
-    </h2>
-
-    <p>
-      Servicii medicale și de îngrijire la domiciliu
-      adaptate nevoilor fiecărui beneficiar.
-    </p>
-
-  </div>
-
-
-  <div class="grid4">
-
-    <div class="card">
-
-      <div class="icon">
-        💉
-      </div>
-
-      <h3>
-        <a
-          href="perfuzii-la-domiciliu.html"
-          style="color:#17324d;text-decoration:none"
-        >
-          Perfuzii și injecții la domiciliu
-        </a>
-      </h3>
-
-      <p class="muted">
-        Injecții, perfuzii, pansamente
-        și alte proceduri la domiciliu.
-      </p>
-
-      <a
-        href="perfuzii-la-domiciliu.html"
-        style="display:inline-block;margin-top:14px;color:#087a9d;font-weight:700;text-decoration:none"
-      >
-        Vezi detalii despre perfuzii →
-      </a>
-
-      <a
-        href="injectii-la-domiciliu.html"
-        style="display:inline-block;margin-top:10px;color:#087a9d;font-weight:700;text-decoration:none"
-      >
-        Vezi detalii despre injecții →
-      </a>
-
-      <a
-        href="pansamente-la-domiciliu.html"
-        style="display:inline-block;margin-top:10px;color:#087a9d;font-weight:700;text-decoration:none"
-      >
-        Vezi detalii despre pansamente →
-      </a>
-
-      <a
-        href="ingrijire-varstnici-la-domiciliu.html"
-        style="display:inline-block;margin-top:10px;color:#087a9d;font-weight:700;text-decoration:none"
-      >
-        Vezi detalii despre îngrijire vârstnici →
-      </a>
-
-      <a href="recoltare-analize-la-domiciliu.html" style="display:inline-block;margin-top:10px;color:#087a9d;font-weight:700;text-decoration:none">Vezi detalii despre recoltare analize →</a>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="icon">
-        🩺
-      </div>
-
-      <h3>
-        Monitorizare
-      </h3>
-
-      <p class="muted">
-        Tensiune arterială, glicemie,
-        ECG, Holter TA și evaluare.
-      </p>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="icon">
-        🛏️
-      </div>
-
-      <h3>
-        Igienă și îngrijire
-      </h3>
-
-      <p class="muted">
-        Igienă corporală,
-        îngrijire la pat,
-        mobilizare și sprijin.
-      </p>
-
-    </div>
-
-
-    <div class="card">
-
-      <div class="icon">
-        ❤️
-      </div>
-
-      <h3>
-        Sprijin personalizat
-      </h3>
-
-      <p class="muted">
-        Asistență și companie
-        adaptate beneficiarului
-        și familiei.
-      </p>
-
-    </div>
-
-  </div>
-
-</section>
+<section id="servicii"><div class="title"><h2>Serviciile noastre</h2><p>Alege serviciul potrivit și consultă detaliile înainte de programare.</p></div><div class="grid4 dep-service-grid"><div class="card dep-service-card"><div class="icon" aria-hidden="true">💧</div><h3><a href="perfuzii-la-domiciliu.html">Perfuzii la domiciliu</a></h3><p class="dep-service-price">250 ml – 200 lei<br>500 ml – 250 lei</p><p class="muted">Administrare conform recomandării medicale.</p><a class="dep-service-link" href="perfuzii-la-domiciliu.html">Vezi detalii →</a></div>
+<div class="card dep-service-card"><div class="icon" aria-hidden="true">💉</div><h3><a href="injectii-la-domiciliu.html">Injecții la domiciliu</a></h3><p class="dep-service-price">90 lei</p><p class="muted">Intramusculare, subcutanate și intravenoase, conform recomandării medicale.</p><a class="dep-service-link" href="injectii-la-domiciliu.html">Vezi detalii →</a></div>
+<div class="card dep-service-card"><div class="icon" aria-hidden="true">🩹</div><h3><a href="pansamente-la-domiciliu.html">Pansamente și plăgi</a></h3><p class="dep-service-price">De la 150 lei</p><p class="muted">Pansamente simple, complexe și îngrijirea escarelor.</p><a class="dep-service-link" href="pansamente-la-domiciliu.html">Vezi detalii →</a></div>
+<div class="card dep-service-card"><div class="icon" aria-hidden="true">🧪</div><h3><a href="recoltare-analize-la-domiciliu.html">Recoltare analize</a></h3><p class="dep-service-price">120–180 lei</p><p class="muted">Pentru adulți; doar manopera, fără costul analizelor.</p><a class="dep-service-link" href="recoltare-analize-la-domiciliu.html">Vezi detalii →</a></div>
+<div class="card dep-service-card"><div class="icon" aria-hidden="true">🛏️</div><h3><a href="ingrijire-varstnici-la-domiciliu.html">Îngrijire vârstnici</a></h3><p class="muted">Igienă, mobilizare și sprijin adaptat beneficiarului.</p><a class="dep-service-link" href="ingrijire-varstnici-la-domiciliu.html">Vezi detalii →</a></div>
+<div class="card dep-service-card"><div class="icon" aria-hidden="true">🩺</div><h3><a href="#tarife">Monitorizare și sprijin</a></h3><p class="muted">Tensiune, glicemie, ECG, Holter TA și asistență personalizată.</p><a class="dep-service-link" href="#tarife">Vezi detalii →</a></div></div></section>
 
 
 <section
@@ -1034,8 +912,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </h2>
 
     <p>
-      Apasă „Solicită” pentru a trimite
-      direct pe WhatsApp serviciul ales.
+      Apasă „Solicită” pentru a deschide WhatsApp cu serviciul ales. Trimite mesajul pentru a cere o programare; vizita se confirmă ulterior.
     </p>
 
   </div>
