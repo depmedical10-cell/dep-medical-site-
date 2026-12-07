@@ -739,6 +739,17 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 .dep-mobile-contact a:focus-visible{outline:3px solid #e6a700;outline-offset:2px}
 }
 </style>
+<style id="dep-simple-nav">
+#mainNav{align-items:center}
+#mainNav .dep-nav-group{position:relative;margin:0;padding:0;background:transparent;border:0;box-shadow:none}
+#mainNav summary{cursor:pointer;list-style:none;padding:8px 0;font:inherit;font-weight:600;color:inherit}
+#mainNav summary::-webkit-details-marker{display:none}
+#mainNav summary::after{content:" ▾"}
+#mainNav .dep-nav-links{position:absolute;top:100%;left:0;min-width:220px;display:grid;gap:4px;background:white;padding:10px;border-radius:10px;box-shadow:0 8px 24px #0002;z-index:1200}
+#mainNav .dep-nav-links a{display:block;padding:8px 10px;white-space:normal}
+#mainNav summary:focus-visible,#mainNav a:focus-visible{outline:2px solid #087a9d;outline-offset:3px}
+@media(max-width:850px){#mainNav{align-items:stretch;max-height:calc(100dvh - 170px);overflow-y:auto}#mainNav .dep-nav-links{position:static;box-shadow:none;padding:4px 0 4px 12px;min-width:0}#mainNav summary{padding:10px 0}}
+</style>
 </head>
 
 <body>
@@ -763,35 +774,23 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
       ☰
     </button>
 
-    <nav id="mainNav">
-
-      <a href="#acasa">Acasă</a>
-
-      <a href="#servicii">Servicii</a>
-
-      <a href="#tarife">Tarife</a>
-
-      <a href="#pachete">Pachete</a>
-
-      <a href="#cum">Cum funcționează</a>
-
-      <a href="#despre">Despre noi</a>
-
-      <a href="#recenzii">Recenzii</a>
-
-      <a href="#scrie-recenzie">
-        Scrie o recenzie
-      </a>
-
-      <a href="#intrebari">FAQ</a>
-
-      <a href="#oferta">Ofertă</a>
-
-      <a href="#contact">Contact</a>
-
-    <a href="/asistent-medical-la-domiciliu.html">Asistent medical</a>
+    <nav id="mainNav" aria-label="Navigare principală">
+<a href="#acasa">Acasă</a>
+<details class="dep-nav-group"><summary>Servicii</summary><div class="dep-nav-links">
+<a href="#servicii">Toate serviciile</a>
+<a href="/perfuzii-la-domiciliu.html">Perfuzii</a>
+<a href="/injectii-la-domiciliu.html">Injecții</a>
+<a href="/pansamente-la-domiciliu.html">Pansamente</a>
+<a href="/recoltare-analize-la-domiciliu.html">Recoltare analize</a>
+<a href="/ingrijire-varstnici-la-domiciliu.html">Îngrijire vârstnici</a>
+<a href="/asistent-medical-la-domiciliu.html">Asistent medical</a>
 <a href="/ingrijiri-dupa-externare.html">După externare</a>
-<a href="/blog.html">Blog medical</a>
+</div></details>
+<details class="dep-nav-group"><summary>Tarife</summary><div class="dep-nav-links"><a href="#tarife">Lista tarifelor</a><a href="#pachete">Pachete</a><a href="#oferta">Ofertă personalizată</a></div></details>
+<details class="dep-nav-group"><summary>Despre noi</summary><div class="dep-nav-links"><a href="#despre">Despre DEP Medical</a><a href="#cum">Cum funcționează</a><a href="#intrebari">Întrebări frecvente</a><a href="/blog.html">Blog medical</a></div></details>
+<details class="dep-nav-group"><summary>Recenzii</summary><div class="dep-nav-links"><a href="#recenzii">Citește recenziile</a><a href="#scrie-recenzie">Scrie o recenzie</a></div></details>
+<a href="#evaluare">Programări</a>
+<a href="#contact">Contact</a>
 </nav>
 
   </div>
@@ -2954,5 +2953,8 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 </script>
 
 <aside class="dep-mobile-contact" aria-label="Contact rapid DEP Medical"><a href="tel:+40761802133">☎ Sună acum</a><a href="https://wa.me/40761802133" target="_blank" rel="noopener noreferrer">WhatsApp</a></aside>
+<script>
+(()=>{const nav=document.getElementById('mainNav');const groups=[...nav.querySelectorAll('.dep-nav-group')];groups.forEach(g=>g.addEventListener('toggle',()=>{if(g.open)groups.forEach(other=>{if(other!==g)other.open=false;});}));nav.addEventListener('click',e=>{if(e.target.closest('a'))groups.forEach(g=>g.open=false);});document.addEventListener('click',e=>{if(!nav.contains(e.target))groups.forEach(g=>g.open=false);});nav.addEventListener('keydown',e=>{if(e.key==='Escape'){const g=groups.find(g=>g.open);if(g){g.open=false;g.querySelector('summary').focus();}}});})();
+</script>
 </body>
 </html>
