@@ -664,7 +664,8 @@ try {
 const {data:{session}}=await client.auth.getSession();
 if(!session || session.user.email!=="depmedical10@gmail.com") throw new Error("Autentificare necesară");
 const {data,error}=await client.functions.invoke("dep-notification-test",{body:{test:true}});
-if(error || !data?.accepted) throw new Error("Expedierea nu a fost confirmată");
+if(error) { const code=error.context?.status; throw new Error("Supabase: "+(code || error.name || "eroare de conexiune")); }
+if(!data?.accepted) throw new Error(data?.provider_status ? "Resend HTTP "+data.provider_status : "Supabase: "+(data?.reason || "răspuns necunoscut"));
 status.textContent="Resend a acceptat mesajul. Verifică Gmail și Spam.";
 } catch(e){status.textContent="Test nereușit: "+e.message;} finally {button.disabled=false;}
 });
