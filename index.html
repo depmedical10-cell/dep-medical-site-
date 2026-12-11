@@ -2107,7 +2107,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </h2>
 
     <p>
-      Completează datele de contact, deschide WhatsApp și apasă Trimite. Programarea se confirmă ulterior, în funcție de disponibilitate.
+      Completează datele de contact și trimite solicitarea. Programarea se confirmă ulterior, în funcție de disponibilitate.
     </p>
 
   </div>
@@ -2133,27 +2133,20 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     >
 
 
-    <input
-      id="localitate" autocomplete="address-level2" aria-label="Localitate sau sector"
-      placeholder="Localitate sau sector"
-      required
-    >
+    
 
 
     
 
 
-    <textarea
-      id="mesaj"
-      aria-label="Interval preferat sau mesaj opțional" placeholder="Interval preferat sau mesaj (opțional)"
-    ></textarea>
+    
 
 
     <button type="submit">
-      Deschide WhatsApp pentru programare
+      Trimite solicitarea
     </button>
 
-  <p style="font-size:0.9rem">Nu introduce diagnostice, CNP sau documente medicale. Preferi telefonul? <a href="tel:+40761802133" style="color:inherit;text-decoration:underline">0761 802 133</a>.</p></form>
+  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim numele și telefonul pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
 
 </section>
 
@@ -2170,9 +2163,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     </h2>
 
     <p>
-      Spune-ne de ce are nevoie beneficiarul,
-      iar DEP Medical va reveni
-      cu o ofertă adaptată.
+      Lasă datele de contact, iar DEP Medical va reveni cu o ofertă adaptată.
     </p>
 
   </div>
@@ -2198,59 +2189,20 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     >
 
 
-    <input
-      id="oLocalitate" autocomplete="address-level2" aria-label="Localitate sau sector"
-      placeholder="Localitate"
-      required
-    >
+    
 
 
-    <select
-      id="oVizite" aria-label="Număr estimat de vizite"
-      required
-    >
-
-      <option value="">
-        Număr estimat de vizite/săptămână
-      </option>
-
-      <option>
-        1 vizită / săptămână
-      </option>
-
-      <option>
-        2 vizite / săptămână
-      </option>
-
-      <option>
-        3 vizite / săptămână
-      </option>
-
-      <option>
-        4 vizite / săptămână
-      </option>
-
-      <option>
-        5+ vizite / săptămână
-      </option>
-
-      <option>
-        Nu știu încă
-      </option>
-
-    </select>
+    
 
 
-    <textarea
-      id="oNevoi" aria-label="Mesaj opțional" placeholder="Preferințe de program sau mesaj (opțional)"
-    ></textarea>
+    
 
 
     <button type="submit">
-      Deschide WhatsApp pentru ofertă
+      Trimite solicitarea
     </button>
 
-  <p style="font-size:0.9rem">Apasă Trimite în WhatsApp pentru a transmite solicitarea. Nu include diagnostice sau documente medicale. Oferta se confirmă ulterior.</p></form>
+  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim numele și telefonul pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
 
 </section>
 
@@ -2699,144 +2651,21 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
   }
 
 
-  /* FORMULAR EVALUARE */
-
-  document
-    .getElementById(
-      "formular"
-    )
-    .addEventListener(
-      "submit",
-      function(event) {
-
-        event.preventDefault();
-
-
-        const nume =
-          document.getElementById(
-            "nume"
-          ).value;
-
-
-        const telefon =
-          document.getElementById(
-            "telefon"
-          ).value;
-
-
-        const localitate =
-          document.getElementById(
-            "localitate"
-          ).value;
-
-
-        
-
-
-        const mesaj =
-          document.getElementById(
-            "mesaj"
-          ).value;
-
-
-        const text =
-          "Bună ziua, doresc o evaluare DEP Medical.\n\n" +
-          "Nume: " +
-          nume +
-          "\n" +
-          "Telefon: " +
-          telefon +
-          "\n" +
-          "Localitate: " +
-          localitate +
-          "\n" +
-          
-          "Mesaj: " +
-          (mesaj || "-");
-
-
-        window.open(
-          "https://wa.me/40761802133?text=" +
-          encodeURIComponent(
-            text
-          ),
-          "_blank"
-        );
-      }
-    );
-
-
-  /* OFERTĂ PERSONALIZATĂ */
-
-  document
-    .getElementById(
-      "ofertaForm"
-    )
-    .addEventListener(
-      "submit",
-      function(event) {
-
-        event.preventDefault();
-
-
-        const nume =
-          document.getElementById(
-            "oNume"
-          ).value;
-
-
-        const telefon =
-          document.getElementById(
-            "oTelefon"
-          ).value;
-
-
-        const localitate =
-          document.getElementById(
-            "oLocalitate"
-          ).value;
-
-
-        const vizite =
-          document.getElementById(
-            "oVizite"
-          ).value;
-
-
-        const nevoi =
-          document.getElementById(
-            "oNevoi"
-          ).value;
-
-
-        const text =
-          "Bună ziua, doresc o ofertă personalizată DEP Medical.\n\n" +
-          "Nume: " +
-          nume +
-          "\n" +
-          "Telefon: " +
-          telefon +
-          "\n" +
-          "Localitate: " +
-          localitate +
-          "\n" +
-          "Vizite estimate: " +
-          vizite +
-          "\n\n" +
-          "Mesaj opțional:\n" +
-          nevoi;
-
-
-        window.open(
-          "https://wa.me/40761802133?text=" +
-          encodeURIComponent(
-            text
-          ),
-          "_blank"
-        );
-      }
-    );
-
+  for (const [id,n,p] of [["formular","nume","telefon"],["ofertaForm","oNume","oTelefon"]]) {
+ const form=document.getElementById(id);
+ form.addEventListener("submit",async event=>{
+ event.preventDefault();
+ const button=form.querySelector("button[type=submit]");
+ const status=form.querySelector("[role=status]");
+ button.disabled=true;status.textContent="Se trimite...";
+ try{
+ const {data,error}=await sb.functions.invoke("contact-request",{body:{name:document.getElementById(n).value.trim(),phone:document.getElementById(p).value.trim(),website:form.elements.website.value}});
+ if(error||!data?.ok)throw new Error("submit");
+ form.reset();status.textContent="Solicitarea a fost înregistrată. Vă vom contacta telefonic.";
+ }catch{status.textContent="Solicitarea nu a putut fi trimisă. Încercați din nou sau sunați la 0761 802 133.";}
+ finally{button.disabled=false;}
+ });
+ }
 </script>
 
 <aside class="dep-mobile-contact" aria-label="Contact rapid DEP Medical"><a href="tel:+40761802133">☎ Sună acum</a><a href="https://wa.me/40761802133" target="_blank" rel="noopener noreferrer">WhatsApp</a></aside>
