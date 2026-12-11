@@ -2142,11 +2142,14 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     
 
 
-    <button type="submit">
+    <input name="locality" autocomplete="address-level2" placeholder="Localitate sau sector" aria-label="Localitate sau sector" maxlength="100" required>
+
+<textarea name="preferences" maxlength="500" placeholder="Interval preferat sau preferințe de program (opțional)" aria-label="Preferințe de program"></textarea>
+<button type="submit">
       Trimite solicitarea
     </button>
 
-  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim numele și telefonul pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
+  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim datele de contact și preferințele de program pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
 
 </section>
 
@@ -2198,11 +2201,14 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
     
 
 
-    <button type="submit">
+    <input name="locality" autocomplete="address-level2" placeholder="Localitate sau sector" aria-label="Localitate sau sector" maxlength="100" required>
+<select name="visits" aria-label="Număr estimat de vizite" required><option value="">Număr estimat de vizite/săptămână</option><option>1 vizită</option><option>2 vizite</option><option>3 vizite</option><option>4 vizite</option><option>5+ vizite</option><option>Nu știu încă</option></select>
+<textarea name="preferences" maxlength="500" placeholder="Interval preferat sau preferințe de program (opțional)" aria-label="Preferințe de program"></textarea>
+<button type="submit">
       Trimite solicitarea
     </button>
 
-  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim numele și telefonul pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
+  <div hidden><input name="website" tabindex="-1" autocomplete="off"></div><p role="status" aria-live="polite"></p><p style="font-size:0.9rem">Folosim datele de contact și preferințele de program pentru a răspunde solicitării. Nu introduce date medicale. <a style="color:inherit" href="tel:+40761802133">Sună</a> · <a style="color:inherit" href="https://wa.me/40761802133">WhatsApp</a></p></form>
 
 </section>
 
@@ -2659,7 +2665,7 @@ body{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
  const status=form.querySelector("[role=status]");
  button.disabled=true;status.textContent="Se trimite...";
  try{
- const {data,error}=await sb.functions.invoke("contact-request",{body:{name:document.getElementById(n).value.trim(),phone:document.getElementById(p).value.trim(),website:form.elements.website.value}});
+ const {data,error}=await sb.functions.invoke("contact-request",{body:{name:document.getElementById(n).value.trim(),phone:document.getElementById(p).value.trim(),website:form.elements.website.value,request_type:id==="formular"?"visit":"offer",locality:form.elements.locality.value,visits:form.elements.visits?.value||null,preferences:form.elements.preferences.value}});
  if(error||!data?.ok)throw new Error("submit");
  form.reset();status.textContent="Solicitarea a fost înregistrată. Vă vom contacta telefonic.";
  }catch{status.textContent="Solicitarea nu a putut fi trimisă. Încercați din nou sau sunați la 0761 802 133.";}
