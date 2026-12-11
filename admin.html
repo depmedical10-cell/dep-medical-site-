@@ -301,6 +301,7 @@
 
       </div>
 
+      <div class="review-card"><button id="depTestEmail" class="refresh-button" type="button">Testează notificarea</button><p id="depTestStatus" role="status"></p></div>
       <div id="reviewsContainer">
         Se încarcă...
       </div>
@@ -656,6 +657,17 @@
     }
 
 
+document.getElementById("depTestEmail").addEventListener("click", async function () {
+const button=this, status=document.getElementById("depTestStatus");
+button.disabled=true; status.textContent="Se trimite...";
+try {
+const {data:{session}}=await client.auth.getSession();
+if(!session || session.user.email!=="depmedical10@gmail.com") throw new Error("Autentificare necesară");
+const {data,error}=await client.functions.invoke("dep-notification-test",{body:{test:true}});
+if(error || !data?.accepted) throw new Error("Expedierea nu a fost confirmată");
+status.textContent="Resend a acceptat mesajul. Verifică Gmail și Spam.";
+} catch(e){status.textContent="Test nereușit: "+e.message;} finally {button.disabled=false;}
+});
     verificareInitiala();
   </script>
 
