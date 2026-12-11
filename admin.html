@@ -677,13 +677,13 @@ status.textContent="Resend a acceptat mesajul. Verifică Gmail și Spam.";
 });
 async function loadContactRequests(){
 const box=document.getElementById("contactRequests");box.textContent="Se încarcă...";
-const {data,error}=await client.from("contact_requests").select("id,name,phone,created_at,contacted").order("created_at",{ascending:false}).limit(100);
+const {data,error}=await client.from("contact_requests").select("id,name,phone,created_at,contacted,request_type,locality,visits,preferences").order("created_at",{ascending:false}).limit(100);
 box.replaceChildren();
 if(error){box.textContent="Nu s-au putut încărca solicitările.";return;}
 if(!data.length){box.textContent="Nu există solicitări.";return;}
 for(const item of data){
 const card=document.createElement("div");card.className="review-card";
-const label=document.createElement("p");label.textContent=item.name+" — "+item.phone+" — "+new Date(item.created_at).toLocaleString("ro-RO");card.append(label);
+const label=document.createElement("p");label.textContent=item.name+" — "+item.phone+" — "+new Date(item.created_at).toLocaleString("ro-RO");card.append(label);const details=document.createElement("p");details.textContent=[item.request_type==="visit"?"Programare vizită":item.request_type==="offer"?"Ofertă personalizată":"Solicitare",item.locality,item.visits,item.preferences].filter(Boolean).join(" — ");card.append(details);
 const button=document.createElement("button");button.className="refresh-button";button.textContent=item.contacted?"Contactat":"Marchează contactat";button.disabled=item.contacted;
 button.onclick=async()=>{const {error}=await client.from("contact_requests").update({contacted:true}).eq("id",item.id);if(error){alert("Actualizare nereușită");return;}await loadContactRequests();};card.append(button);box.append(card);
 }}
