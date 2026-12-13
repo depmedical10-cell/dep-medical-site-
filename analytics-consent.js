@@ -1,6 +1,50 @@
 (() => {
   'use strict';
   const id = 'G-0NBY2FL4K0', key = 'dep_analytics_consent_v1';
+  // Browser-local test mode: never initialize Google tags for excluded visits.
+  const testKey = 'dep_internal_test_v1';
+  const testParam = new URLSearchParams(location.search).get('test');
+  let testMode = testParam === '1', testSaved = false;
+  try {
+    if (testParam === '1') localStorage.setItem(testKey, '1');
+    else if (testParam === '0') localStorage.removeItem(testKey);
+    testMode = testParam === '1' || (testParam !== '0' && localStorage.getItem(testKey) === '1');
+    testSaved = testMode && localStorage.getItem(testKey) === '1';
+  } catch (_) {}
+  // Remove only the control parameter, preserving the page, other parameters and hash.
+  // If storage is unavailable, keep test=1 visible as a reminder.
+  if ((testParam === '1' && testSaved) || testParam === '0') {
+    try {
+      const url = new URL(location.href);
+      url.searchParams.delete('test');
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);
+    } catch (_) {}
+  }
+  if (testMode) {
+    window['ga-disable-' + id] = true;
+    window['ga-disable-AW-18579403481'] = true;
+    function showTestNotice() {
+      const notice = document.createElement('aside');
+      notice.setAttribute('role', 'status');
+      notice.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:2147483647;background:#17324d;color:white;padding:8px 12px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font:14px/1.4 Arial,sans-serif;text-align:center';
+      const msg = document.createElement('span');
+      msg.textContent = testSaved ? 'MOD TEST • Trafic exclus din Analytics și Google Ads' : 'MOD TEST • Trafic exclus pe această pagină; browserul nu permite salvarea modului.';
+      const exit = document.createElement('button');
+      exit.type = 'button';
+      exit.textContent = 'Ieși din modul test';
+      exit.style.cssText = 'padding:5px 10px;border:1px solid white;border-radius:6px;background:white;color:#17324d;cursor:pointer;font:inherit';
+      exit.addEventListener('click', () => {
+        const url = new URL(location.href);
+        url.searchParams.set('test', '0');
+        location.assign(url.href);
+      });
+      notice.append(msg, exit);
+      document.body.appendChild(notice);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', showTestNotice, {once:true});
+    else showTestNotice();
+    return;
+  }
   let loaded = false;
   const adsId = 'AW-18579403481', adsKey = 'dep_ads_consent_v1';
   let adsLoaded = false;
